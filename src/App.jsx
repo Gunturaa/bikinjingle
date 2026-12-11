@@ -12,6 +12,7 @@ import {
   AwardGlyph,
   ChevronDownGlyph,
   CloseGlyph,
+  GlobeGlyph,
   MenuGlyph,
   MicGlyph,
   MoonGlyph,
@@ -40,6 +41,7 @@ const FEATURED_REELS = PORTFOLIO_TRACKS.filter((track) => track.featured);
 function ServiceIcon({ type }) {
   if (type === 'audio-brand') return <AudioBrandGlyph size={24} />;
   if (type === 'sliders') return <SlidersGlyph size={24} />;
+  if (type === 'globe') return <GlobeGlyph size={24} />;
   return <WaveMark size={24} />;
 }
 
@@ -402,10 +404,10 @@ export default function App() {
               <div>
                 <span className="section-kicker is-orange">Servis Kami</span>
                 <h2 id="services-heading" className="display-h2">
-                  Tiga Layanan Audio Profesional untuk Brand Anda.
+                  Empat Layanan Audio Profesional untuk Brand Anda.
                 </h2>
                 <p className="section-lead">
-                  Kami memberikan kemudahan menyeluruh dalam proses produksi Jingle, Himne, Mars, hingga Mixing &amp; Mastering berstandar platform digital.
+                  Mulai dari produksi dan re-produksi Jingle, Himne &amp; Mars, Mixing &amp; Mastering, hingga distribusi resmi ke Spotify, YouTube Music, dan platform digital lainnya.
                 </p>
               </div>
               <div className="section-head-action">
@@ -423,7 +425,9 @@ export default function App() {
                     ? 'is-featured-navy'
                     : idx === 1
                       ? 'is-warm-amber'
-                      : 'is-electric-cobalt';
+                      : idx === 2
+                        ? 'is-electric-cobalt'
+                        : 'is-digital-emerald';
 
                 return (
                   <article key={service.id} className={`service-bento-card ${variantClass}`}>
@@ -437,6 +441,13 @@ export default function App() {
                     <div className="service-bento-body">
                       <h3 className="service-bento-title">{service.title}</h3>
                       <p className="service-bento-desc">{service.shortDesc}</p>
+                      {service.platforms && (
+                        <ul className="service-platform-list" aria-label="Platform distribusi digital">
+                          {service.platforms.map((platform) => (
+                            <li key={platform}>{platform}</li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
 
                     {idx === 0 && (

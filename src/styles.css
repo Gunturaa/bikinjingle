@@ -43,6 +43,9 @@
   --service-cobalt-bg: #dbeafe;
   --service-cobalt-border: #93c5fd;
   --service-cobalt-icon-bg: #2563eb;
+  --service-emerald-bg: #dcfce7;
+  --service-emerald-border: #6ee7b7;
+  --service-emerald-icon-bg: #059669;
 
   /* Shadows */
   --shadow-sm: 0 4px 12px rgba(11, 17, 38, 0.06);
@@ -81,6 +84,9 @@
   --service-cobalt-bg: #13254f;
   --service-cobalt-border: rgba(59, 130, 246, 0.48);
   --service-cobalt-icon-bg: #3b82f6;
+  --service-emerald-bg: #0d2a22;
+  --service-emerald-border: rgba(16, 185, 129, 0.48);
+  --service-emerald-icon-bg: #10b981;
 
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
@@ -1450,6 +1456,63 @@ select {
   border: 1.5px solid var(--service-cobalt-border);
 }
 
+.service-bento-card.is-digital-emerald {
+  grid-column: span 12;
+  background: var(--service-emerald-bg);
+  color: var(--ink);
+  border: 1.5px solid var(--service-emerald-border);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 28px;
+}
+
+.service-bento-card.is-digital-emerald .service-bento-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.service-bento-card.is-digital-emerald .card-actions-row {
+  margin-top: 0;
+  justify-content: flex-end;
+}
+
+.service-platform-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.service-platform-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #065f46;
+}
+
+.service-platform-list li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #059669;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .service-platform-list li {
+  color: #6ee7b7;
+}
+
+[data-theme='dark'] .service-platform-list li::before {
+  background: #10b981;
+}
+
 .service-bento-top {
   display: flex;
   align-items: center;
@@ -1477,6 +1540,11 @@ select {
 
 .is-electric-cobalt .service-bento-icon {
   background: var(--service-cobalt-icon-bg);
+  color: #ffffff;
+}
+
+.is-digital-emerald .service-bento-icon {
+  background: var(--service-emerald-icon-bg);
   color: #ffffff;
 }
 
@@ -2639,9 +2707,25 @@ select {
 
   .service-bento-card.is-featured-navy,
   .service-bento-card.is-warm-amber,
-  .service-bento-card.is-electric-cobalt {
+  .service-bento-card.is-electric-cobalt,
+  .service-bento-card.is-digital-emerald {
     grid-column: span 12;
     grid-row: auto;
+  }
+
+  .service-bento-card.is-digital-emerald {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .service-bento-card.is-digital-emerald .service-bento-top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .service-bento-card.is-digital-emerald .card-actions-row {
+    justify-content: flex-start;
   }
 
   .portfolio-grid {

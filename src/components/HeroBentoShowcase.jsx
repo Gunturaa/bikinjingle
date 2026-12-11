@@ -73,8 +73,8 @@ export function HeroBentoShowcase({ onOpenModal, onSelectReference, onClientClic
             </a>
             <span className="hero-fact-divider" aria-hidden="true" />
             <a href="#layanan" className="hero-fact-item">
-              <strong>Spotify &amp; iTunes</strong>
-              <span>Standar Mastering</span>
+              <strong>Spotify &amp; YT Music</strong>
+              <span>Distribusi &amp; Mastering</span>
             </a>
           </div>
 

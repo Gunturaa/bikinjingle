@@ -61,6 +61,18 @@ export const SERVICES = [
     briefValue: 'Mixing & Mastering Musik',
     sampleVideoId: '3aX1scX2i9k',
     sampleLabel: 'Dengar Contoh'
+  },
+  {
+    id: 'distribusi-digital',
+    icon: 'globe',
+    number: '04',
+    title: 'Distribusi ke Platform Digital',
+    shortDesc:
+      'Setiap jingle, himne, atau mars dapat didistribusikan secara resmi ke Spotify, YouTube Music, Apple Music, TikTok, dan berbagai platform streaming digital lainnya.',
+    briefValue: 'Distribusi ke Platform Digital',
+    sampleVideoId: '55N7BIj5FOo',
+    sampleLabel: 'Dengar Contoh',
+    platforms: ['Spotify', 'YouTube Music', 'Apple Music', 'TikTok & Lainnya']
   }
 ];
 
@@ -183,7 +195,8 @@ export const BRIEF_OPTIONS = {
   services: [
     'Produksi Jingle, Himne & Mars',
     'Re-produksi Jingle, Himne & Mars',
-    'Mixing & Mastering Musik'
+    'Mixing & Mastering Musik',
+    'Distribusi ke Platform Digital'
   ],
   references: [
     { label: 'Jingle Toys Kingdom', trackId: 'T8WlFFEN764' },
