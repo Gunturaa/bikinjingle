@@ -3,6 +3,13 @@ import { getYoutubeEmbedUrl, getYoutubeWatchUrl } from '../data/studioData';
 import { ThumbImage } from './ThumbImage';
 import { ArrowRightGlyph, ChevronGlyph, CloseGlyph, ExpandGlyph, ExternalGlyph, PlayGlyph } from './Icons';
 
+function getCategoryTone(category) {
+  if (category === 'mars-himne') return 'is-cobalt';
+  if (category === 'remake-variasi') return 'is-coral';
+  if (category === 'audio-logo-instansi') return 'is-emerald';
+  return 'is-amber';
+}
+
 export function YouTubeReelRail({ tracks, onOpenModal, onSelectReference }) {
   const railRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -71,19 +78,20 @@ export function YouTubeReelRail({ tracks, onOpenModal, onSelectReference }) {
   };
 
   return (
-    <section id="pilihan" className="amp-band amp-band-black amp-work-band" aria-labelledby="work-rail-heading">
+    <section id="pilihan" className="block-band block-midnight work-rail-band" aria-labelledby="work-rail-heading">
       <div className="container" data-reveal>
-        <div className="amp-split-header">
+        <div className="section-split-head">
           <div>
-            <h2 id="work-rail-heading" className="amp-h2">
-              Karya Pilihan.
+            <span className="section-kicker is-amber-soft">Showcase Unggulan</span>
+            <h2 id="work-rail-heading" className="display-h2 is-on-dark">
+              Karya Pilihan di Beranda.
             </h2>
-            <p className="amp-lead">
-              Dari jingle komersial ritel hingga mars korporasi nasional, dengarkan langsung cuplikan video YouTube karya Bikin Jingle.
+            <p className="section-lead is-on-dark">
+              Dari jingle komersial ritel hingga mars korporasi nasional, putar langsung cuplikan video YouTube karya Bikin Jingle.
             </p>
           </div>
-          <div className="amp-split-header-action">
-            <a href="#portofolio" className="btn btn-amp-gradient">
+          <div className="section-head-action">
+            <a href="#portofolio" className="btn btn-vibrant-cta">
               <span>Lihat Semua 40 Karya</span>
               <ArrowRightGlyph size={15} />
             </a>
@@ -104,6 +112,7 @@ export function YouTubeReelRail({ tracks, onOpenModal, onSelectReference }) {
             {tracks.map((track, idx) => {
               const isPlaying = playingId === track.id;
               const isFocused = idx === activeIndex;
+              const badgeTone = getCategoryTone(track.category);
 
               return (
                 <article
@@ -152,7 +161,7 @@ export function YouTubeReelRail({ tracks, onOpenModal, onSelectReference }) {
                           priority={idx < 3}
                         />
                         <span className="reel-poster-scrim">
-                          <span className="reel-badge">{track.badge}</span>
+                          <span className={`color-badge ${badgeTone}`}>{track.badge}</span>
                           <span className="reel-play-circle" aria-hidden="true">
                             <PlayGlyph size={18} />
                           </span>
@@ -198,7 +207,7 @@ export function YouTubeReelRail({ tracks, onOpenModal, onSelectReference }) {
                     <div className="card-actions-row">
                       <button
                         type="button"
-                        className="btn btn-card-primary"
+                        className="btn btn-vibrant-cta btn-sm"
                         onClick={() => {
                           if (isPlaying) {
                             setPlayingId(null);
@@ -222,7 +231,7 @@ export function YouTubeReelRail({ tracks, onOpenModal, onSelectReference }) {
                       </button>
                       <button
                         type="button"
-                        className="btn btn-card-secondary"
+                        className="btn btn-navy-glass btn-sm"
                         onClick={() => onSelectReference(track.id, track.title)}
                       >
                         Jadikan Referensi

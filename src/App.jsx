@@ -9,19 +9,18 @@ import {
 import {
   ArrowRightGlyph,
   AudioBrandGlyph,
+  AwardGlyph,
   ChevronDownGlyph,
   CloseGlyph,
   MenuGlyph,
+  MicGlyph,
   MoonGlyph,
   PlayGlyph,
   SlidersGlyph,
   SunGlyph,
   WaveMark
 } from './components/Icons';
-import {
-  HeroWireframeArt,
-  SonicRippleBandArt
-} from './components/AmpAcousticArt';
+import { HeroBentoShowcase } from './components/HeroBentoShowcase';
 import { YouTubeReelRail } from './components/YouTubeReelRail';
 import { PortfolioExplorer } from './components/PortfolioExplorer';
 import { BriefBuilder } from './components/BriefBuilder';
@@ -29,10 +28,10 @@ import { ListeningModal } from './components/ListeningModal';
 
 const NAV_LINKS = [
   { href: '#beranda', label: 'Home' },
+  { href: '#pilihan', label: 'Karya Pilihan' },
   { href: '#layanan', label: 'Servis Kami' },
-  { href: '#portofolio', label: 'Portofolio' },
   { href: '#tentang', label: 'Tentang Kami' },
-  { href: '#klien-strip', label: 'Klien Kami' },
+  { href: '#portofolio', label: 'Portofolio' },
   { href: '#brief', label: 'Kontak' }
 ];
 
@@ -68,7 +67,7 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#FFFFFF');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#070B1A' : '#0F1D54');
     }
   }, [theme]);
 
@@ -103,7 +102,7 @@ export default function App() {
 
     const handleScroll = () => {
       const y = window.scrollY;
-      setIsScrolled(y > 32);
+      setIsScrolled(y > 24);
       setShowBackToTop(y > 600);
     };
     handleScroll();
@@ -152,7 +151,7 @@ export default function App() {
       openTrackById(client.videoId);
       return;
     }
-    setClientNote(`${client.name} — klien Bikin Jingle.`);
+    setClientNote(`${client.name} — klien resmi Bikin Jingle.`);
   };
 
   const handleCloseModal = () => {
@@ -192,9 +191,9 @@ export default function App() {
     if (hoveredClient) {
       return hoveredClient.videoId
         ? `${hoveredClient.name} — klik untuk memutar ${hoveredClient.workTitle}`
-        : `${hoveredClient.name} — klien Bikin Jingle`;
+        : `${hoveredClient.name} — klien resmi Bikin Jingle`;
     }
-    return 'Klik logo klien untuk langsung memutar karyanya.';
+    return 'Klik logo klien di bawah untuk langsung memutar karyanya.';
   })();
 
   return (
@@ -203,31 +202,37 @@ export default function App() {
         Langsung ke konten utama
       </a>
 
-      <header className={`amp-header ${isScrolled ? 'is-scrolled' : ''}`}>
-        <div className="container amp-header-inner">
-          <a href="#beranda" className="amp-brand-badge" aria-label="Bikin Jingle, kembali ke beranda">
+      {/* Floating Navigation Bar */}
+      <header className={`studio-header ${isScrolled ? 'is-scrolled' : ''}`}>
+        <div className="studio-header-shell">
+          <a href="#beranda" className="studio-brand-link" aria-label="Bikin Jingle, kembali ke beranda">
             <img
               src={currentLogoUrl}
               alt="Logo Bikin Jingle"
               width="86"
               height="41"
-              className="amp-brand-logo"
+              className="studio-brand-logo"
             />
           </a>
 
-          <div className="amp-header-right">
-            <nav className="amp-desktop-nav" aria-label="Navigasi utama">
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`amp-nav-link ${activeSection === item.href ? 'is-current' : ''}`}
-                  aria-current={activeSection === item.href ? 'true' : undefined}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
+          <nav className="studio-desktop-nav" aria-label="Navigasi utama">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`studio-nav-link ${activeSection === item.href ? 'is-current' : ''}`}
+                aria-current={activeSection === item.href ? 'true' : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="studio-header-actions">
+            <a href="#brief" className="btn btn-nav-cta">
+              <span>Kirim Brief</span>
+              <ArrowRightGlyph size={14} />
+            </a>
 
             <button
               type="button"
@@ -304,58 +309,32 @@ export default function App() {
                   {item.label}
                 </a>
               ))}
+              <a
+                href="#brief"
+                className="btn btn-vibrant-cta mobile-drawer-cta"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span>Konsultasi &amp; Kirim Brief</span>
+                <ArrowRightGlyph size={15} />
+              </a>
             </nav>
           </div>
         </div>
       )}
 
       <main id="main-content" className="site-main" tabIndex={-1}>
-        {/* Band 1: AMP Asymmetric Hero + Parametric Wireframe Acoustic Wave */}
-        <section id="beranda" className="amp-hero" aria-labelledby="hero-heading">
-          <HeroWireframeArt />
+        {/* Band 1: Full-Bleed Deep Navy Hero + Rich Interactive Bento Showcase */}
+        <HeroBentoShowcase
+          onOpenModal={openTrackFromExplorer}
+          onSelectReference={handleSelectReference}
+          onClientClick={handleClientClick}
+        />
 
-          <div className="container amp-hero-grid">
-            <div className="amp-hero-top">
-              <h1 id="hero-heading" className="amp-hero-h1">
-                Bikin Jingle.
-                <br />
-                Jingle, Himne
-                <br />
-                &amp; Mars.
-              </h1>
-            </div>
-
-            <div className="amp-hero-bottom">
-              <a
-                href="#klien-strip"
-                className="amp-scroll-cue"
-                aria-label="Gulir ke bagian berikutnya"
-              >
-                <ChevronDownGlyph size={28} />
-              </a>
-
-              <div className="amp-hero-statement">
-                <p className="amp-hero-copy">{BRAND.heroDescription}</p>
-                <div className="amp-hero-actions">
-                  <a href="#pilihan" className="btn btn-amp-gradient">
-                    <span>Lihat Portofolio</span>
-                    <ArrowRightGlyph size={15} />
-                  </a>
-                  <a href="#brief" className="amp-text-cta">
-                    <span>Kontak Kami</span>
-                    <ArrowRightGlyph size={14} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Band 2: Official 8 Client Logos from bikinjingle.com (Moving Marquee) */}
-        <section id="klien-strip" className="amp-band amp-band-black amp-clients-band" aria-label="Klien Kami">
+        {/* Band 2: Warm Cream Color-Block — Official 8 Client Logos */}
+        <section id="klien-strip" className="block-band block-cream clients-band" aria-label="Klien Kami">
           <div className="container">
             <div className="clients-strip-head">
-              <span className="clients-strip-kicker">Klien Kami</span>
+              <span className="section-kicker is-navy">Klien Kami</span>
               <p className="clients-status" aria-live="polite">
                 {clientCaption}
               </p>
@@ -374,7 +353,7 @@ export default function App() {
                     <button
                       key={`${dupIndex}-${client.name}`}
                       type="button"
-                      className="client-logo-item"
+                      className="client-logo-card"
                       tabIndex={dupIndex === 1 ? -1 : 0}
                       onMouseEnter={() => {
                         setClientNote('');
@@ -396,8 +375,8 @@ export default function App() {
                       <img
                         src={client.logoUrl}
                         alt={`Logo ${client.name}`}
-                        width="168"
-                        height="120"
+                        width="104"
+                        height="104"
                         loading="lazy"
                         className="client-logo-img"
                       />
@@ -409,47 +388,123 @@ export default function App() {
           </div>
         </section>
 
-        {/* Band 3: Exact 9 Homepage YouTube Videos in AMP 3-Up Horizontal Carousel */}
+        {/* Band 3: Deep Midnight Stage — 9 Featured Homepage YouTube Reels */}
         <YouTubeReelRail
           tracks={FEATURED_REELS}
           onOpenModal={openTrackFromExplorer}
           onSelectReference={handleSelectReference}
         />
 
-        {/* Band 4: Exact 3 Services from bikinjingle.com in AMP 40/60 Split */}
-        <section id="layanan" className="amp-band amp-band-black amp-services-band" aria-labelledby="services-heading">
+        {/* Band 4: Warm Cream Color-Block — Asymmetric Vibrant Services Bento */}
+        <section id="layanan" className="block-band block-cream services-band" aria-labelledby="services-heading">
           <div className="container" data-reveal>
-            <div className="amp-services-layout">
-              <div className="amp-services-intro">
-                <h2 id="services-heading" className="amp-h2">
-                  Servis Kami.
+            <div className="section-split-head">
+              <div>
+                <span className="section-kicker is-orange">Servis Kami</span>
+                <h2 id="services-heading" className="display-h2">
+                  Tiga Layanan Audio Profesional untuk Brand Anda.
                 </h2>
-                <p className="amp-lead">
-                  Kami di sini, kami memberikan kemudahan bagi proses pembuatan Jingle, Himne &amp; Mars perusahaan Anda.
+                <p className="section-lead">
+                  Kami memberikan kemudahan menyeluruh dalam proses produksi Jingle, Himne, Mars, hingga Mixing &amp; Mastering berstandar platform digital.
                 </p>
-                <a href="#brief" className="btn btn-amp-gradient">
-                  <span>Hubungi Kami</span>
+              </div>
+              <div className="section-head-action">
+                <a href="#brief" className="btn btn-navy-solid">
+                  <span>Diskusikan Proyek</span>
                   <ArrowRightGlyph size={15} />
                 </a>
               </div>
+            </div>
 
-              <div className="amp-services-stack">
-                {SERVICES.map((service) => (
-                  <article key={service.id} className="amp-service-node">
-                    <div className="amp-service-top">
-                      <span className="amp-service-icon" aria-hidden="true">
+            <div className="services-bento-grid">
+              {SERVICES.map((service, idx) => {
+                const variantClass =
+                  idx === 0
+                    ? 'is-featured-navy'
+                    : idx === 1
+                      ? 'is-warm-amber'
+                      : 'is-electric-cobalt';
+
+                return (
+                  <article key={service.id} className={`service-bento-card ${variantClass}`}>
+                    <div className="service-bento-top">
+                      <span className="service-bento-icon" aria-hidden="true">
                         <ServiceIcon type={service.icon} />
                       </span>
-                      <span className="amp-service-num">{service.number}</span>
+                      <span className="service-bento-num">{service.number}</span>
                     </div>
 
-                    <h3 className="amp-service-title">{service.title}</h3>
-                    <p className="amp-service-desc">{service.shortDesc}</p>
+                    <div className="service-bento-body">
+                      <h3 className="service-bento-title">{service.title}</h3>
+                      <p className="service-bento-desc">{service.shortDesc}</p>
+                    </div>
+
+                    {idx === 0 && (
+                      <div className="service-featured-stage">
+                        <div className="studio-console-panel" aria-hidden="true">
+                          <div className="studio-console-head">
+                            <span className="studio-console-status">
+                              <span className="studio-live-dot" />
+                              <span>Studio Production Spectrum</span>
+                            </span>
+                            <div className="studio-format-pills">
+                              <span>Jingle</span>
+                              <span>Himne</span>
+                              <span>Mars</span>
+                            </div>
+                          </div>
+
+                          <div className="service-wave-strip">
+                            <div className="service-wave-playhead" />
+                            {[
+                              28, 52, 40, 78, 60, 92, 70, 44, 84, 96, 56, 74,
+                              42, 88, 66, 94, 52, 76, 46, 82, 62, 70, 48, 34
+                            ].map((heightPct, barIdx) => (
+                              <span
+                                key={barIdx}
+                                className="service-wave-bar"
+                                style={{
+                                  '--bar-h': `${heightPct}%`,
+                                  '--bar-delay': `${(barIdx % 8) * -140}ms`,
+                                  '--bar-dur': `${1150 + (barIdx % 5) * 190}ms`
+                                }}
+                              />
+                            ))}
+                          </div>
+
+                          <div className="studio-console-timeline">
+                            <span>Brief Tertulis</span>
+                            <span>Aransemen</span>
+                            <span>Vokal &amp; Choir</span>
+                            <span>Master Final</span>
+                          </div>
+                        </div>
+
+                        <div className="service-scope-grid">
+                          <div className="service-scope-tile">
+                            <strong>Bisnis &amp; Korporasi</strong>
+                            <span>Astra, Alfamart, Toys Kingdom, Mixue</span>
+                          </div>
+                          <div className="service-scope-tile">
+                            <strong>Instansi &amp; Pemerintahan</strong>
+                            <span>BP2KY Yogyakarta, Bapelkes, UNICEF</span>
+                          </div>
+                          <div className="service-scope-tile">
+                            <strong>Sekolah &amp; Organisasi</strong>
+                            <span>Himne &amp; Mars resmi penuh karakter</span>
+                          </div>
+                          <div className="service-scope-tile">
+                            <strong>Komposer &amp; Choir Juara</strong>
+                            <span>Kualitas vokal &amp; aransemen panggung</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
                     <div className="card-actions-row">
                       <button
                         type="button"
-                        className="btn btn-card-primary"
+                        className={`btn ${idx === 0 ? 'btn-vibrant-cta' : 'btn-navy-solid'}`}
                         onClick={() => handleChooseService(service.briefValue)}
                       >
                         <span>Pilih Layanan</span>
@@ -457,7 +512,7 @@ export default function App() {
                       </button>
                       <button
                         type="button"
-                        className="btn btn-card-secondary"
+                        className={`btn ${idx === 0 ? 'btn-navy-glass' : 'btn-outline-ink'}`}
                         onClick={() => openTrackById(service.sampleVideoId)}
                       >
                         <PlayGlyph size={12} />
@@ -465,64 +520,85 @@ export default function App() {
                       </button>
                     </div>
                   </article>
-                ))}
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* Band 5: Exact "TENTANG KAMI" & "TIM KAMI" from bikinjingle.com (AMP Ripple Nebula Band) */}
-        <section id="tentang" className="amp-band amp-ripple-band" aria-labelledby="about-heading">
-          <SonicRippleBandArt />
-
-          <div className="container amp-band-content" data-reveal>
-            <div className="amp-ripple-layout">
-              <div className="amp-ripple-intro">
-                <h2 id="about-heading" className="amp-h2">
+        {/* Band 5: Deep Brand Navy Color-Block — Tentang & Tim Kami Bento */}
+        <section id="tentang" className="block-band block-navy about-band" aria-labelledby="about-heading">
+          <div className="about-ambient" aria-hidden="true" />
+          <div className="container about-content" data-reveal>
+            <div className="about-bento-grid">
+              <div className="about-intro-block">
+                <span className="section-kicker is-amber-soft">Studio &amp; Kredibilitas</span>
+                <h2 id="about-heading" className="display-h2 is-on-dark">
                   Tentang &amp; Tim Kami.
                 </h2>
-                <p className="amp-lead">
+                <p className="section-lead is-on-dark">
                   Anak perusahaan dari{' '}
                   <a
                     href={BRAND.parentUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="amp-inline-link"
+                    className="inline-gold-link"
                   >
                     {BRAND.parentName}
                   </a>{' '}
-                  yang telah berdiri sejak tahun {BRAND.establishedYear}.
+                  yang telah berdiri sejak tahun {BRAND.establishedYear} dan dipercaya menangani klien nasional maupun internasional.
                 </p>
+
+                <div className="about-highlights-row">
+                  <div className="about-highlight-chip">
+                    <span className="about-chip-icon" aria-hidden="true">
+                      <AwardGlyph size={18} />
+                    </span>
+                    <div>
+                      <strong>Komposer Juara Kompetisi</strong>
+                      <span>Berpengalaman di Jingle, Himne &amp; Mars</span>
+                    </div>
+                  </div>
+                  <div className="about-highlight-chip">
+                    <span className="about-chip-icon" aria-hidden="true">
+                      <MicGlyph size={18} />
+                    </span>
+                    <div>
+                      <strong>Paduan Suara Internasional</strong>
+                      <span>Kualitas vokal &amp; aransemen panggung megah</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="amp-steps-list">
-                <article className="amp-step-row">
-                  <span className="amp-step-num">01</span>
-                  <div>
-                    <h3 className="amp-step-title">{ABOUT_CONTENT.aboutTitle}</h3>
-                    <p className="amp-step-desc">{ABOUT_CONTENT.aboutText}</p>
+              <div className="about-cards-stack">
+                <article className="about-story-card is-cream">
+                  <div className="about-card-head">
+                    <span className="about-card-num">01</span>
+                    <h3 className="about-card-title">{ABOUT_CONTENT.aboutTitle}</h3>
                   </div>
+                  <p className="about-card-desc">{ABOUT_CONTENT.aboutText}</p>
                 </article>
 
-                <article className="amp-step-row">
-                  <span className="amp-step-num">02</span>
-                  <div>
-                    <h3 className="amp-step-title">{ABOUT_CONTENT.teamTitle}</h3>
-                    <p className="amp-step-desc">{ABOUT_CONTENT.teamText}</p>
+                <article className="about-story-card is-cobalt">
+                  <div className="about-card-head">
+                    <span className="about-card-num">02</span>
+                    <h3 className="about-card-title">{ABOUT_CONTENT.teamTitle}</h3>
                   </div>
+                  <p className="about-card-desc">{ABOUT_CONTENT.teamText}</p>
                 </article>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Band 6: Full 40 Real YouTube Portfolio Archive from bikinjingle.com */}
+        {/* Band 6: Cool Studio Slate Color-Block — Full 40 YouTube Portfolio Archive */}
         <PortfolioExplorer
           onOpenTrack={openTrackFromExplorer}
           onSelectReference={handleSelectReference}
         />
 
-        {/* Band 7: Official Contact & Brief Composer (Exact WhatsApp Admin 1, Admin 2 & Email) */}
+        {/* Band 7: Warm Sunset Cream Color-Block — Contact Bento & Brief Builder */}
         <BriefBuilder
           selectedReference={selectedReference}
           presetService={presetService}
@@ -530,30 +606,28 @@ export default function App() {
         />
       </main>
 
-      {/* Band 8: Clean Symmetrical 3-Column Footer + Cobalt Attribution Bar */}
-      <footer className="amp-footer">
-        <div className="container amp-footer-grid">
-          <div className="amp-footer-col amp-footer-brand-col">
-            <a href="#beranda" className="amp-brand-badge" aria-label="Bikin Jingle, kembali ke beranda">
+      {/* Band 8: Deep Midnight Footer + Vibrant Attribution Strip */}
+      <footer className="studio-footer">
+        <div className="container footer-grid">
+          <div className="footer-col footer-brand-col">
+            <a href="#beranda" className="studio-brand-link" aria-label="Bikin Jingle, kembali ke beranda">
               <img
-                src={currentLogoUrl}
+                src={BRAND.logoDarkUrl}
                 alt="Logo Bikin Jingle"
-                width="86"
-                height="41"
+                width="92"
+                height="44"
                 loading="lazy"
                 className="brand-logo-footer"
               />
             </a>
-            <p className="amp-footer-note">
-              {BRAND.tagline}
-            </p>
-            <p className="amp-footer-sub">
+            <p className="footer-note">{BRAND.tagline}</p>
+            <p className="footer-sub">
               Bagian dari{' '}
               <a
                 href={BRAND.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="amp-inline-link"
+                className="inline-gold-link"
               >
                 {BRAND.parentName}
               </a>{' '}
@@ -561,12 +635,12 @@ export default function App() {
             </p>
           </div>
 
-          <div className="amp-footer-col">
-            <h3 className="amp-footer-heading">Navigasi</h3>
-            <ul className="amp-footer-nav-list" aria-label="Navigasi footer">
+          <div className="footer-col">
+            <h3 className="footer-heading">Navigasi</h3>
+            <ul className="footer-nav-list" aria-label="Navigasi footer">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="amp-footer-nav-link">
+                  <a href={item.href} className="footer-nav-link">
                     {item.label}
                   </a>
                 </li>
@@ -574,28 +648,28 @@ export default function App() {
             </ul>
           </div>
 
-          <div className="amp-footer-col">
-            <h3 className="amp-footer-heading">Kontak Resmi</h3>
-            <ul className="amp-footer-contact-list" aria-label="Kontak resmi Bikin Jingle">
+          <div className="footer-col">
+            <h3 className="footer-heading">Kontak Resmi</h3>
+            <ul className="footer-contact-list" aria-label="Kontak resmi Bikin Jingle">
               <li>
-                <span className="amp-footer-label">Email</span>
-                <a href={`mailto:${BRAND.email}`} className="amp-footer-contact-link">
+                <span className="footer-label">Email</span>
+                <a href={`mailto:${BRAND.email}`} className="footer-contact-link">
                   {BRAND.email}
                 </a>
-                <a href={`mailto:${BRAND.secondaryEmail}`} className="amp-footer-contact-sub">
+                <a href={`mailto:${BRAND.secondaryEmail}`} className="footer-contact-sub">
                   {BRAND.secondaryEmail}
                 </a>
               </li>
               <li>
-                <span className="amp-footer-label">WhatsApp</span>
-                <div className="amp-footer-wa-group">
+                <span className="footer-label">WhatsApp Admin</span>
+                <div className="footer-wa-group">
                   {BRAND.admins.map((admin) => (
                     <a
                       key={admin.id}
                       href={admin.waBase}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="amp-footer-contact-link"
+                      className="footer-contact-link"
                     >
                       {admin.label}: {admin.phoneDisplay}
                     </a>
@@ -606,16 +680,16 @@ export default function App() {
           </div>
         </div>
 
-        <div className="amp-parent-strip">
-          <div className="container amp-parent-strip-inner">
-            <span className="amp-strip-copy">© Bikin Jingle · All rights reserved.</span>
-            <span className="amp-strip-parent">
+        <div className="footer-bottom-strip">
+          <div className="container footer-bottom-inner">
+            <span className="footer-copy">© Bikin Jingle · All rights reserved.</span>
+            <span className="footer-parent">
               Anak perusahaan dari{' '}
               <a
                 href={BRAND.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="amp-parent-wordmark"
+                className="footer-parent-wordmark"
               >
                 WAIWAISTUDIO.COM · SEJAK {BRAND.establishedYear}
               </a>
@@ -627,7 +701,7 @@ export default function App() {
       {showBackToTop && (
         <button
           type="button"
-          className="amp-back-to-top"
+          className="back-to-top-btn"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Kembali ke atas halaman"
           title="Kembali ke atas"

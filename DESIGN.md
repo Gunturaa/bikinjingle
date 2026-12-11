@@ -1,7 +1,14 @@
-# Bikin Jingle — Clean Minimal UI/UX Pro Max System
+# Bikin Jingle — Vibrant Color-Block Agency + Rich Bento Showcase
 
-- **Skill**: `ui-ux-pro-max` (*Minimalism & Swiss Style* + *Geometric Modern* `Outfit` / `Work Sans`).
-- **Color Palette (Cohesive Navy & Slate, aligned with Bikin Jingle `#14286C` logo)**:
-  - Light (default): Canvas `#FFFFFF`, Subtle surface `#F7F9FC`, Brand Navy `#14286C`, Accent Blue `#2563EB`, Soft Tint `#EFF4FF`, Text `#0F172A`, Muted `#475569`, Border `#E2E8F0`.
-  - Dark (optional toggle): Canvas `#0B1120`, Surface `#131C31`, Accent `#3B82F6` / `#60A5FA`, Text `#F8FAFC`.
-- **Structure**: Clean 5-section layout (Hero + Minimal Waveform Player, Servis Kami, Portofolio 40 Karya, Tentang & Klien, Kontak & Brief Singkat).
+- **Skill**: `ui-ux-pro-max` (*Vibrant & Block-based* + *Bento Box Grid* + *Motion-Driven* audio portfolio).
+- **Typography**: `Outfit` (Clean geometric bold display headings) + `Plus Jakarta Sans` (Clean UI & body readability).
+- **Color-Block Architecture**:
+  - **Brand Navy Stage**: `#14286C` / `#0F1D54` (Full-bleed Hero Bento, Featured Service Card, About Band, Contact Bento)
+  - **Warm Cream Canvas**: `#FFF8EE` (Clients Strip, Services Band — warm & tactile, never sterile wireframe white)
+  - **Dark Showcase Stage**: `#0B1126` (Featured 9-Video Reel Rail & Footer — makes YouTube covers pop)
+  - **Cool Studio Slate**: `#EEF2FA` (40-Track Portfolio Archive — crisp elevation for white track cards)
+  - **Vibrant Accents**: Warm Amber/Orange CTA `#F97316` / `#F59E0B`, Electric Cobalt `#2563EB`, Coral `#F43F5E`, Emerald `#10B981`
+  - **Dark Mode**: Full working toggle shifting warm cream/slate bands to rich deep indigo-charcoal (`#0B1020` / `#131B34`) while maintaining 4.5:1+ contrast.
+- **Key Features**:
+  - Above-the-fold **Rich Bento Hero** with interactive 4-track spotlight YouTube player, real client logo pills, 40+ archive stat block, and Waiwai Studio 2010 credential block.
+  - Alternating **Color-Block Sections** with distinct visual rhythm across Hero, Clients, Showcase Rail, Services Bento, About/Team Bento, 40-Track Explorer, Brief Builder, and Footer.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BRAND, BRIEF_OPTIONS } from '../data/studioData';
-import { ArrowRightGlyph, CheckGlyph, CopyGlyph, ExternalGlyph } from './Icons';
+import { ArrowRightGlyph, CheckGlyph, CopyGlyph, ExternalGlyph, MessageGlyph } from './Icons';
 
 export function BriefBuilder({ selectedReference, presetService, onClearCustomReference }) {
   const [service, setService] = useState(BRIEF_OPTIONS.services[0]);
@@ -89,29 +89,31 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
   };
 
   return (
-    <section id="brief" className="amp-band amp-band-black amp-contact-band" aria-labelledby="brief-heading">
+    <section id="brief" className="block-band block-sunset contact-band" aria-labelledby="brief-heading">
       <div className="container" data-reveal>
-        <div className="brief-layout">
-          <div className="contact-panel">
-            <div>
-              <h2 id="brief-heading" className="amp-h2">
+        <div className="brief-bento-layout">
+          {/* Deep Navy Contact Info Bento Card */}
+          <div className="contact-navy-card">
+            <div className="contact-navy-head">
+              <span className="section-kicker is-amber-soft">Mulai Proyek Anda</span>
+              <h2 id="brief-heading" className="display-h2 is-on-dark">
                 Kontak Kami.
               </h2>
-              <p className="amp-lead">
+              <p className="section-lead is-on-dark">
                 {BRAND.contactSubcopy} {BRAND.heroDescription}
               </p>
             </div>
 
-            <div id="kontak" className="amp-contact-channels">
-              <div className="amp-channel-row">
-                <span className="amp-channel-label">Email Resmi</span>
+            <div id="kontak" className="contact-channels-stack">
+              <div className="contact-channel-tile">
+                <span className="channel-label">Email Resmi</span>
                 <div className="email-row">
                   <a href={`mailto:${BRAND.email}`} className="email-link">
                     {BRAND.email}
                   </a>
                   <button
                     type="button"
-                    className="btn btn-card-secondary"
+                    className="btn btn-navy-glass btn-sm"
                     onClick={handleCopyEmail}
                   >
                     {emailCopied ? <CheckGlyph size={14} /> : <CopyGlyph size={14} />}
@@ -120,18 +122,23 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
                 </div>
               </div>
 
-              <div className="amp-channel-row">
-                <span className="amp-channel-label">WhatsApp Admin</span>
-                <div className="admin-buttons">
+              <div className="contact-channel-tile">
+                <span className="channel-label">WhatsApp Langsung</span>
+                <div className="admin-wa-stack">
                   {BRAND.admins.map((admin) => (
                     <a
                       key={admin.id}
                       href={admin.waBase}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="amp-wa-link"
+                      className="wa-direct-tile"
                     >
-                      <span>{admin.label}: {admin.phoneDisplay}</span>
+                      <span className="wa-tile-left">
+                        <MessageGlyph size={16} />
+                        <span>
+                          <strong>{admin.label}</strong> · {admin.phoneDisplay}
+                        </span>
+                      </span>
                       <ExternalGlyph size={14} />
                     </a>
                   ))}
@@ -140,6 +147,7 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
             </div>
           </div>
 
+          {/* Elevated Brief Composer Bento Card */}
           <form
             className="brief-form-card"
             noValidate
@@ -148,7 +156,12 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
               handleOpenWhatsApp(BRAND.admins[0]);
             }}
           >
-            <h3 className="brief-form-title">Kirim Brief Singkat</h3>
+            <div className="brief-form-head">
+              <h3 className="brief-form-title">Kirim Brief Singkat</h3>
+              <p className="brief-form-sub">
+                Otomatis menyusun format brief rapi untuk langsung dikirim ke WhatsApp atau Email tim kami.
+              </p>
+            </div>
 
             <div className="field-group">
               <span className="field-label" id="service-group-label">
@@ -252,18 +265,18 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
             </div>
 
             <div className="brief-submit-grid">
-              <button type="submit" className="btn btn-amp-gradient">
+              <button type="submit" className="btn btn-vibrant-cta btn-lg">
                 <span>Kirim ke WhatsApp Admin 1</span>
                 <ArrowRightGlyph size={15} />
               </button>
               <button
                 type="button"
-                className="btn btn-card-secondary"
+                className="btn btn-navy-solid"
                 onClick={() => handleOpenWhatsApp(BRAND.admins[1])}
               >
                 WhatsApp Admin 2
               </button>
-              <button type="button" className="btn btn-card-secondary" onClick={handleOpenEmail}>
+              <button type="button" className="btn btn-outline-ink" onClick={handleOpenEmail}>
                 Kirim via Email
               </button>
             </div>

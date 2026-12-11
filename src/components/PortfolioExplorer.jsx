@@ -5,7 +5,16 @@ import { PlayGlyph, SearchGlyph } from './Icons';
 
 const INITIAL_VISIBLE = 6;
 
+function getCategoryTone(category) {
+  if (category === 'mars-himne') return 'is-cobalt';
+  if (category === 'remake-variasi') return 'is-coral';
+  if (category === 'audio-logo-instansi') return 'is-emerald';
+  return 'is-amber';
+}
+
 const TrackCard = memo(function TrackCard({ track, onOpen, onSelectRef }) {
+  const badgeTone = getCategoryTone(track.category);
+
   return (
     <article className="track-card">
       <button
@@ -20,7 +29,7 @@ const TrackCard = memo(function TrackCard({ track, onOpen, onSelectRef }) {
           className="track-thumb-img"
         />
         <span className="track-thumb-overlay">
-          <span className="track-category-tag">{track.badge}</span>
+          <span className={`color-badge ${badgeTone}`}>{track.badge}</span>
           <span className="track-play-icon" aria-hidden="true">
             <PlayGlyph size={16} />
           </span>
@@ -33,7 +42,7 @@ const TrackCard = memo(function TrackCard({ track, onOpen, onSelectRef }) {
         <div className="card-actions-row">
           <button
             type="button"
-            className="btn btn-card-primary"
+            className="btn btn-navy-solid btn-sm"
             onClick={() => onOpen(track)}
           >
             <PlayGlyph size={12} />
@@ -41,7 +50,7 @@ const TrackCard = memo(function TrackCard({ track, onOpen, onSelectRef }) {
           </button>
           <button
             type="button"
-            className="btn btn-card-secondary"
+            className="btn btn-outline-ink btn-sm"
             onClick={() => onSelectRef(track.id, track.title)}
           >
             Jadikan Referensi
@@ -97,15 +106,16 @@ export function PortfolioExplorer({ onOpenTrack, onSelectReference }) {
   };
 
   return (
-    <section id="portofolio" className="amp-band amp-band-black" aria-labelledby="portfolio-heading">
+    <section id="portofolio" className="block-band block-slate portfolio-band" aria-labelledby="portfolio-heading">
       <div className="container" data-reveal>
-        <div className="amp-split-header">
+        <div className="section-split-head">
           <div>
-            <h2 id="portfolio-heading" className="amp-h2">
-              Arsip Portofolio.
+            <span className="section-kicker is-navy">Arsip Lengkap</span>
+            <h2 id="portfolio-heading" className="display-h2">
+              {PORTFOLIO_TRACKS.length} Portofolio Karya Asli.
             </h2>
-            <p className="amp-lead">
-              Jelajahi seluruh {PORTFOLIO_TRACKS.length} karya asli untuk brand nasional, korporasi, sekolah, dan instansi.
+            <p className="section-lead">
+              Cari berdasarkan nama brand, genre, atau kategori — dari jingle ritel, mars korporasi, hingga variasi Hip Hop, Jazz, dan EDM.
             </p>
           </div>
           <div className="search-box">
@@ -114,7 +124,7 @@ export function PortfolioExplorer({ onOpenTrack, onSelectReference }) {
             </label>
             <div className="search-input-row">
               <span className="search-input-icon" aria-hidden="true">
-                <SearchGlyph size={15} />
+                <SearchGlyph size={16} />
               </span>
               <input
                 id="portfolio-search"
@@ -151,14 +161,14 @@ export function PortfolioExplorer({ onOpenTrack, onSelectReference }) {
           </div>
 
           <p className="portfolio-status-line" aria-live="polite">
-            {visibleTracks.length} dari {filteredTracks.length} karya · {activeCategoryLabel}
+            Menampilkan <strong>{visibleTracks.length}</strong> dari {filteredTracks.length} karya · {activeCategoryLabel}
           </p>
         </div>
 
         {filteredTracks.length === 0 ? (
           <div className="portfolio-empty" role="status">
             <p>Tidak ditemukan karya untuk pencarian &quot;{query.trim()}&quot;.</p>
-            <button type="button" className="btn btn-card-secondary" onClick={handleReset}>
+            <button type="button" className="btn btn-navy-solid" onClick={handleReset}>
               Tampilkan Semua Karya
             </button>
           </div>
@@ -179,12 +189,12 @@ export function PortfolioExplorer({ onOpenTrack, onSelectReference }) {
               <div className="portfolio-expand-wrap">
                 <button
                   type="button"
-                  className="btn btn-amp-gradient"
+                  className="btn btn-vibrant-cta btn-lg"
                   onClick={() => setShowAll((prev) => !prev)}
                 >
                   {showAll
                     ? `Ringkas ke ${INITIAL_VISIBLE} Karya`
-                    : `Lihat Semua ${filteredTracks.length} Karya`}
+                    : `Buka Semua ${filteredTracks.length} Karya`}
                 </button>
               </div>
             )}
