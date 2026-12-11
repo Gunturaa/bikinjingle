@@ -208,26 +208,25 @@ export const BRIEF_OPTIONS = {
 };
 
 export function getYoutubeThumb(videoId) {
-  return `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+  return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`;
 }
 
 export function getYoutubeThumbFallback(videoId) {
-  return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+  return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`;
 }
 
 export function getYoutubeEmbedUrl(videoId, autoplay = true, startSec = 0) {
   const params = new URLSearchParams({
     rel: '0',
     playsinline: '1',
-    enablejsapi: '1',
     autoplay: autoplay ? '1' : '0'
   });
   if (startSec > 0) {
     params.set('start', String(Math.floor(startSec)));
   }
-  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
 }
 
 export function getYoutubeWatchUrl(videoId) {
-  return `https://www.youtube.com/watch?v=${videoId}`;
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
 }

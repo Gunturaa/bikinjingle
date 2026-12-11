@@ -136,6 +136,7 @@ export function PortfolioExplorer({ onOpenTrack, onSelectReference }) {
                   setShowAll(false);
                 }}
                 placeholder="Cari brand, mars, atau genre..."
+                maxLength={100}
               />
             </div>
           </div>

@@ -28,8 +28,8 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
   }, [presetService]);
 
   const buildBriefText = () => {
-    const cleanBrand = brandName.trim() || '[Nama Brand / Instansi]';
-    const cleanNotes = notes.trim() || '[Catatan singkat kebutuhan musik]';
+    const cleanBrand = brandName.trim().slice(0, 120) || '[Nama Brand / Instansi]';
+    const cleanNotes = notes.trim().slice(0, 1000) || '[Catatan singkat kebutuhan musik]';
     return [
       'Halo tim Bikin Jingle,',
       '',
@@ -227,6 +227,7 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
                   }
                 }}
                 placeholder="Contoh: PT Maju Bersama / SMA Nusantara"
+                maxLength={120}
                 aria-invalid={errors.brandName ? 'true' : undefined}
                 required
               />
@@ -254,6 +255,7 @@ export function BriefBuilder({ selectedReference, presetService, onClearCustomRe
                   }
                 }}
                 placeholder="Ceritakan singkat pesan utama, target pendengar, atau rencana penayangan..."
+                maxLength={1000}
                 aria-invalid={errors.notes ? 'true' : undefined}
                 required
               />
