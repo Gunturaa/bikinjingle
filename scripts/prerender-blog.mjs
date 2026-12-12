@@ -6,6 +6,13 @@ const DIST_DIR = path.resolve('dist');
 const BLOG_DIR = path.resolve('public/blog');
 const POSTS_DIR = path.join(BLOG_DIR, 'posts');
 
+// Image paths in the blog data are site-relative (e.g. /wp-content/uploads/...);
+// og:image and JSON-LD need absolute URLs.
+function absoluteUrl(url) {
+  if (!url) return url;
+  return url.startsWith('/') ? `${SITE_URL}${url}` : url;
+}
+
 function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -127,7 +134,7 @@ function main() {
       description: article.excerpt || article.title,
       canonicalUrl,
       ogType: 'article',
-      image: article.image || `${SITE_URL}/images/logo-header.png`,
+      image: absoluteUrl(article.image) || `${SITE_URL}/images/logo-header.png`,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -142,7 +149,7 @@ function main() {
           logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo-header.png` }
         },
         mainEntityOfPage: canonicalUrl,
-        ...(article.image ? { image: article.image } : {})
+        ...(article.image ? { image: absoluteUrl(article.image) } : {})
       },
       ssrFallbackHtml: `<main><article><nav><a href="/">Beranda</a> / <a href="/blog-all/">Blog</a></nav><h1>${escapeHtml(article.title)}</h1><time datetime="${escapeHtml(article.date)}">${escapeHtml(article.date)}</time>${article.html}</article></main>`
     });
