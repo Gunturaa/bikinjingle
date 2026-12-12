@@ -1,0 +1,73 @@
+name: Sync blog from WordPress
+
+# Pulls new and updated articles from the CMS (https://cms.bikinjingle.com) into
+# public/blog and commits them to main. Vercel then rebuilds and deploys the site.
+# See scripts/sync-wordpress.mjs for what is imported and what is refused.
+
+on:
+  schedule:
+    # 00:00 and 12:00 UTC = 07:00 and 19:00 WIB
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:
+
+# Never run two syncs at once, and never cancel one that is half way through.
+concurrency:
+  group: sync-wordpress
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Test the sync script
+        run: node --test scripts/
+
+      - name: Sync articles
+        run: node scripts/sync-wordpress.mjs
+        env:
+          WP_URL: https://cms.bikinjingle.com
+          # WordPress user IDs allowed to publish (1 = Tim Bikin Jingle, 6 = Tim Redaksi).
+          SYNC_AUTHORS: '1,6'
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- public scripts/sync-state.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new or updated articles."
+          fi
+
+      # Do not publish anything that does not build.
+      - name: Build check
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public scripts/sync-state.json
+          posts=$(git diff --cached --name-only -- 'public/blog/posts/*.json' | wc -l)
+          git commit -m "Sync ${posts} article(s) from WordPress"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Push failed (attempt ${attempt}), retrying..."
+            sleep 5
+          done
+          exit 1
