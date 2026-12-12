@@ -1,7 +1,7 @@
 {
   "redirects": [
-    {"source": "/blog/:slug", "destination": "/:slug/", "statusCode": 301},
-    {"source": "/blog/:slug/", "destination": "/:slug/", "statusCode": 301},
+    {"source": "/blog/:slug([^/.]+)", "destination": "/:slug/", "statusCode": 301},
+    {"source": "/blog/:slug([^/.]+)/", "destination": "/:slug/", "statusCode": 301},
     {"source": "/blog", "destination": "/blog-all/", "statusCode": 301},
     {"source": "/blog/", "destination": "/blog-all/", "statusCode": 301},
     {"source": "/blogs", "destination": "/blog-all/", "statusCode": 301},
