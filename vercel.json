@@ -1,22 +1,34 @@
 {
   "redirects": [
-    { "source": "/blog/:slug", "destination": "/:slug/", "statusCode": 301 },
-    { "source": "/blog", "destination": "/blog-all/", "statusCode": 301 },
-    { "source": "/blogs", "destination": "/blog-all/", "statusCode": 301 },
-    { "source": "/category/:path*", "destination": "/blog-all/", "statusCode": 301 },
-
-    { "source": "/tentang-kami", "destination": "/#tentang", "statusCode": 301 },
-    { "source": "/klien", "destination": "/#klien-strip", "statusCode": 301 },
-    { "source": "/kontak-kami", "destination": "/#brief", "statusCode": 301 },
-    { "source": "/portfolio", "destination": "/#portofolio", "statusCode": 301 },
-    { "source": "/portofolio", "destination": "/#portofolio", "statusCode": 301 },
-    { "source": "/videoportofolio/:path*", "destination": "/#portofolio", "statusCode": 301 },
-    { "source": "/sample-page", "destination": "/", "statusCode": 301 },
-
-    { "source": "/proses-kreatif-dari-ide-%e2%86%92-sketch-musik-%e2%86%92-voice-%e2%86%92-final-mix-dalam-pembuatan-jingle", "destination": "/proses-kreatif-dari-ide-e28692-sketch-musik-e28692-voice-e28692-final-mix-dalam-pembuatan-jingle/", "statusCode": 301 },
-    { "source": "/proses-kreatif-dari-ide-%E2%86%92-sketch-musik-%E2%86%92-voice-%E2%86%92-final-mix-dalam-pembuatan-jingle", "destination": "/proses-kreatif-dari-ide-e28692-sketch-musik-e28692-voice-e28692-final-mix-dalam-pembuatan-jingle/", "statusCode": 301 },
-
-    { "source": "/wp-sitemap.xml", "destination": "/sitemap.xml", "statusCode": 301 },
-    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "statusCode": 301 }
+    {"source": "/blog/:slug", "destination": "/:slug/", "statusCode": 301},
+    {"source": "/blog/:slug/", "destination": "/:slug/", "statusCode": 301},
+    {"source": "/blog", "destination": "/blog-all/", "statusCode": 301},
+    {"source": "/blog/", "destination": "/blog-all/", "statusCode": 301},
+    {"source": "/blogs", "destination": "/blog-all/", "statusCode": 301},
+    {"source": "/blogs/", "destination": "/blog-all/", "statusCode": 301},
+    {"source": "/category/:path*", "destination": "/blog-all/", "statusCode": 301},
+    {"source": "/category/", "destination": "/blog-all/", "statusCode": 301},
+    {"source": "/category/:slug/", "destination": "/blog-all/", "statusCode": 301},
+    {"source": "/tentang-kami", "destination": "/#tentang", "statusCode": 301},
+    {"source": "/tentang-kami/", "destination": "/#tentang", "statusCode": 301},
+    {"source": "/klien", "destination": "/#klien-strip", "statusCode": 301},
+    {"source": "/klien/", "destination": "/#klien-strip", "statusCode": 301},
+    {"source": "/kontak-kami", "destination": "/#brief", "statusCode": 301},
+    {"source": "/kontak-kami/", "destination": "/#brief", "statusCode": 301},
+    {"source": "/portfolio", "destination": "/#portofolio", "statusCode": 301},
+    {"source": "/portfolio/", "destination": "/#portofolio", "statusCode": 301},
+    {"source": "/portofolio", "destination": "/#portofolio", "statusCode": 301},
+    {"source": "/portofolio/", "destination": "/#portofolio", "statusCode": 301},
+    {"source": "/videoportofolio/:path*", "destination": "/#portofolio", "statusCode": 301},
+    {"source": "/videoportofolio/", "destination": "/#portofolio", "statusCode": 301},
+    {"source": "/videoportofolio/:slug/", "destination": "/#portofolio", "statusCode": 301},
+    {"source": "/sample-page", "destination": "/", "statusCode": 301},
+    {"source": "/sample-page/", "destination": "/", "statusCode": 301},
+    {"source": "/proses-kreatif-dari-ide-%e2%86%92-sketch-musik-%e2%86%92-voice-%e2%86%92-final-mix-dalam-pembuatan-jingle", "destination": "/proses-kreatif-dari-ide-e28692-sketch-musik-e28692-voice-e28692-final-mix-dalam-pembuatan-jingle/", "statusCode": 301},
+    {"source": "/proses-kreatif-dari-ide-%e2%86%92-sketch-musik-%e2%86%92-voice-%e2%86%92-final-mix-dalam-pembuatan-jingle/", "destination": "/proses-kreatif-dari-ide-e28692-sketch-musik-e28692-voice-e28692-final-mix-dalam-pembuatan-jingle/", "statusCode": 301},
+    {"source": "/proses-kreatif-dari-ide-%E2%86%92-sketch-musik-%E2%86%92-voice-%E2%86%92-final-mix-dalam-pembuatan-jingle", "destination": "/proses-kreatif-dari-ide-e28692-sketch-musik-e28692-voice-e28692-final-mix-dalam-pembuatan-jingle/", "statusCode": 301},
+    {"source": "/proses-kreatif-dari-ide-%E2%86%92-sketch-musik-%E2%86%92-voice-%E2%86%92-final-mix-dalam-pembuatan-jingle/", "destination": "/proses-kreatif-dari-ide-e28692-sketch-musik-e28692-voice-e28692-final-mix-dalam-pembuatan-jingle/", "statusCode": 301},
+    {"source": "/wp-sitemap.xml", "destination": "/sitemap.xml", "statusCode": 301},
+    {"source": "/sitemap_index.xml", "destination": "/sitemap.xml", "statusCode": 301}
   ]
 }
